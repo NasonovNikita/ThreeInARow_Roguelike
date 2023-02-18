@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c204cae515edf714b8aedf7eeff13127, type: 3}
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
-  playerBaseHp: 150
-  playerHp: 150
+  playerBaseHp: 200
+  playerHp: 200
   playerBaseMana: 100
   playerMana: 100
   playerBaseDamage: 20
