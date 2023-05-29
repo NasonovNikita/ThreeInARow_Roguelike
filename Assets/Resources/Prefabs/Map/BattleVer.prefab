@@ -5,6 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5574136127912508976, guid: ba3e478088371a047a585e1332be454a, type: 3}
@@ -13,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5574136127912508976, guid: ba3e478088371a047a585e1332be454a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.30876684
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5574136127912508976, guid: ba3e478088371a047a585e1332be454a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.4346676
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5574136127912508976, guid: ba3e478088371a047a585e1332be454a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -64,15 +65,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6381683219178038516, guid: ba3e478088371a047a585e1332be454a, type: 3}
-      propertyPath: next.Array.data[0]
+      propertyPath: 'next.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6381683219178038516, guid: ba3e478088371a047a585e1332be454a, type: 3}
-      propertyPath: next.Array.data[1]
+      propertyPath: 'next.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6381683219178038516, guid: ba3e478088371a047a585e1332be454a, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5574136127912508982, guid: ba3e478088371a047a585e1332be454a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4151228096430590339}
   m_SourcePrefab: {fileID: 100100000, guid: ba3e478088371a047a585e1332be454a, type: 3}
 --- !u!1 &3321795522665952329 stripped
 GameObject:
@@ -91,7 +98,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e388177e6147bee42b95d933d83c75f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 7249814954095630152, guid: 65a9e1d1c2a96e94888abfcace706ef4, type: 3}
   next: []
-  map: {fileID: 0}
-  battle: {fileID: 11400000, guid: f8cd48a5314bb1f4299bb2297462e0fc, type: 2}
+  enemies: []
