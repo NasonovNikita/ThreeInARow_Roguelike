@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   good: {fileID: 11400000, guid: 2194ff7baed3251429da792785f7051a, type: 2}
   type: 1
-  price: 40
+  price: 35
   frequency: 1
