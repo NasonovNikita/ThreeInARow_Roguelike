@@ -1,5 +1,6 @@
 using Battle.Modifiers;
 using Battle.Units;
+using Battle.Units.Stats;
 using UnityEngine;
 
 namespace Battle.Items
@@ -11,7 +12,7 @@ namespace Battle.Items
         
         public override void Use(Unit unitBelong)
         {
-            unitBelong.hp.AddMod(new Modifier(-1, ModType.Mul, value), ModAffect.ValueSub);
+            unitBelong.AddHpMod(new DamageMod(-1, ModType.Mul, value: value));
         }
     }
 }
