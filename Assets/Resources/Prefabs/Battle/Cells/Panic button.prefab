@@ -151,7 +151,7 @@ MonoBehaviour:
   possibleReward: 1
   cooldownMoves: 6
   startingCooldown: 3
-  shieldCount: 40
+  shieldCount: 25
   references:
     version: 2
     RefIds: []
