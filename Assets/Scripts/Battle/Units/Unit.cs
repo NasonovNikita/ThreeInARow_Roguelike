@@ -60,6 +60,7 @@ namespace Battle.Units
 
         public event Action OnSpellCasted;
         public event Action OnMadeHit;
+        public event Action OnDamaged;
         public event Action OnDied;
 
         /// <summary>
@@ -77,7 +78,11 @@ namespace Battle.Units
 
         public void TakeDamage(int val)
         {
+            var hpBefore = hp.Value;
+
             hp.TakeDamage(val);
+
+            if (hp.Value < hpBefore) OnDamaged?.Invoke();
 
             CheckHp();
         }
