@@ -18,7 +18,10 @@ Plot is to be made.
 
 ## How to play it now?
 The game's code is fully opened for investigating.
-You can make own build using Unity Engine. If you don't know how, the build is in *build* folder. It will be updated sometimes.
+You can make your own build using Unity Engine.
+
+> **Requirements:** binary assets (textures, audio, fonts, etc.) are stored with **Git LFS**.
+> Install [Git LFS](https://git-lfs.com) before cloning, otherwise those files will appear as small pointer files.
 
 ## If you want to cooperate...
 ### My contacts:
