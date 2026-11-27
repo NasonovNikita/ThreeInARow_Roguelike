@@ -11,7 +11,7 @@ namespace Knot.Localization.Editor
 {
     public class KnotCulturePickerPopup : KnotItemPickerPopup<CultureInfo>
     {
-        protected KnotCulturePickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) : base(items, state)
+        protected KnotCulturePickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) : base(items, state)
         {
 
         }

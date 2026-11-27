@@ -27,9 +27,9 @@ namespace Knot.Localization.Editor
         }
         [SerializeField] private float _layoutPanelEditorWidth = 300f;
 
-        public TreeViewState LanguagesTreeViewState = new TreeViewState();
-        public TreeViewState TextKeysTreeViewState = new TreeViewState();
-        public TreeViewState AssetKeysTreeViewState = new TreeViewState();
+        public TreeViewState<int> LanguagesTreeViewState = new TreeViewState<int>();
+        public TreeViewState<int> TextKeysTreeViewState = new TreeViewState<int>();
+        public TreeViewState<int> AssetKeysTreeViewState = new TreeViewState<int>();
 
         public KnotTypeReference EditorTabType => _editorTabType;
         [SerializeField] private KnotTypeReference _editorTabType = new KnotTypeReference();

@@ -6,7 +6,7 @@ namespace Knot.Localization.Editor
 {
     public class KnotItemKeyPickerPopup : KnotItemPickerPopup<string>
     {
-        protected KnotItemKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) : base(items, state)
+        protected KnotItemKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) : base(items, state)
         {
             if (!KnotLocalization.ProjectSettings.DefaultDatabase.IsPersistent())
             {

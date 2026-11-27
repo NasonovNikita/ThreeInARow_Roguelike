@@ -23,7 +23,7 @@ namespace Knot.Localization.Editor
         protected PickerTreeView TreeView;
         
 
-        protected KnotItemPickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) : base("KnotItemPickerPopup")
+        protected KnotItemPickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) : base("KnotItemPickerPopup")
         {
             TreeView = new PickerTreeView(items ?? new List<PickerTreeViewItem>(), state);
             TreeView.ItemPicked += OnItemPicked;
@@ -75,7 +75,7 @@ namespace Knot.Localization.Editor
         public override Vector2 GetWindowSize() => DefaultWindowSize;
 
 
-        protected class PickerTreeView : UnityEditor.IMGUI.Controls.TreeView
+        protected class PickerTreeView : UnityEditor.IMGUI.Controls.TreeView<int>
         {
             public event Action<TItem> ItemSelected;
             public event Action<TItem> ItemPicked; 
@@ -97,25 +97,25 @@ namespace Knot.Localization.Editor
             public DoesItemMatchSearchHandler SearchHandler;
 
 
-            public PickerTreeView(List<PickerTreeViewItem> items, TreeViewState state = null) : base(state ?? new TreeViewState())
+            public PickerTreeView(List<PickerTreeViewItem> items, TreeViewState<int> state = null) : base(state ?? new TreeViewState<int>())
             {
                 _items = items ?? new List<PickerTreeViewItem>();
                 Reload();
             }
 
 
-            protected override TreeViewItem BuildRoot()
+            protected override TreeViewItem<int> BuildRoot()
             {
-                var root = new TreeViewItem(-1, -1, "Root")
+                var root = new TreeViewItem<int>(-1, -1, "Root")
                 {
-                    children = Items.Cast<TreeViewItem>().ToList()
+                    children = Items.Cast<TreeViewItem<int>>().ToList()
                 };
 
                 return root;
             }
 
 
-            protected override bool CanMultiSelect(TreeViewItem item) => false;
+            protected override bool CanMultiSelect(TreeViewItem<int> item) => false;
 
             protected override void DoubleClickedItem(int id) => ItemPicked?.Invoke(Items[id].Item);
 
@@ -142,13 +142,13 @@ namespace Knot.Localization.Editor
                     ItemSelected?.Invoke(selectedTreeViewItem.Item);
             }
 
-            protected override bool DoesItemMatchSearch(TreeViewItem item, string search)
+            protected override bool DoesItemMatchSearch(TreeViewItem<int> item, string search)
             {
                 return SearchHandler?.Invoke(search, item as PickerTreeViewItem) ?? item.displayName.ContainsCaseInsensitive(search);
             }
         }
 
-        protected class PickerTreeViewItem : TreeViewItem
+        protected class PickerTreeViewItem : TreeViewItem<int>
         {
             public TItem Item { get; }
 

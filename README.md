@@ -18,15 +18,14 @@ Plot is to be made.
 
 ## How to play it now?
 The game's code is fully opened for investigating.
-You can make own build using Unity Engine. If you don't know how, the build is in *build* folder. It will be updated sometimes.
+You can make your own build using Unity Engine.
+
+> **Requirements:** binary assets (textures, audio, fonts, etc.) are stored with **Git LFS**.
+> Install [Git LFS](https://git-lfs.com) before cloning, otherwise those files will appear as small pointer files.
 
 ## If you want to cooperate...
 ### My contacts:
 Email: Cyclist2006@yandex.ru, s24v_nasonov@179.ru
-
-Phone: +7 (916) 612 84-43
-
-Copy-paste able phone: +79166128442
 
 Telegram: @nosokvkokose
 

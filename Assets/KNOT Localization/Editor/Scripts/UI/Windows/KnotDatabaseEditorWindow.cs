@@ -130,9 +130,9 @@ namespace Knot.Localization.Editor
 
 
         [OnOpenAsset]
-        static bool OnOpedDatabaseAsset(int instanceId, int line)
+        static bool OnOpedDatabaseAsset(EntityId instanceId, int line)
         {
-            KnotDatabase dataBase = EditorUtility.InstanceIDToObject(instanceId) as KnotDatabase;
+            KnotDatabase dataBase = EditorUtility.EntityIdToObject(instanceId) as KnotDatabase;
             if (dataBase == null)
                 return false;
 
