@@ -9,7 +9,7 @@ namespace Battle.Spells
 
         protected override void Action()
         {
-            BattleFlowManager.Instance.ShuffleEnemies();
+            BattleFlowManager.ShuffleEnemies();
         }
     }
 }

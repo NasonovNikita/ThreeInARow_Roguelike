@@ -1,5 +1,3 @@
-using Audio;
-using Core.Saves;
 using UnityEngine;
 
 namespace Core
@@ -9,11 +7,11 @@ namespace Core
     {
         public void Start()
         {
-            AudioManager.Instance.StopAll();
+            //AudioManager.Instance.StopAll();
 
-            AudioManager.Instance.Play(AudioEnum.MainMenu);
+            //AudioManager.Instance.Play(AudioEnum.MainMenu);
 
-            SettingsSave.Save();
+            // TODO decide if needed  -not yet
         }
     }
 }

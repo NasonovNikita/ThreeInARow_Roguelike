@@ -3,7 +3,6 @@ using System.Collections;
 using Battle.Units;
 using Other;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Battle.Spells
 {
@@ -16,26 +15,25 @@ namespace Battle.Spells
     public abstract class Spell : LootItem
     {
         private const float CastTime = 0.5f; // TEMP
-        [SerializeField] private int useCost;
-        
-        public virtual int UseCost => useCost;
+        [SerializeField] public int useCost;
 
-        public virtual bool CantCast => UnitBelong.mana < UseCost;
+        protected BattleFlowManager BattleFlowManager;
 
         protected Unit UnitBelong;
 
-        public event Action OnChanged;
+        public virtual bool CantCast => UnitBelong.mana < useCost;
 
         public virtual void Init(Unit unit)
         {
             UnitBelong = unit;
+            BattleFlowManager = FindFirstObjectByType<BattleFlowManager>();
         }
 
         /// <summary>   The same as <see cref="Cast"/> but also checks if it's Player's turn.   </summary>
-        public IEnumerator PlayerCast()
+        public void PlayerCast()
         {
             if (BattleFlowManager.Instance.AllowedToUseSpells)
-                yield return UnitBelong.StartCoroutine(Cast());
+                UnitBelong.StartCoroutine(Cast());
         }
 
         /// <summary>
@@ -58,11 +56,6 @@ namespace Battle.Spells
             yield return Wait();
         }
 
-        public override void Get()
-        {
-            Player.Data.spells.Add(this);
-        }
-
         protected abstract void Action();
 
         protected virtual IEnumerator Wait()
@@ -72,12 +65,12 @@ namespace Battle.Spells
 
         protected virtual void Waste()
         {
-            UnitBelong.mana.Waste(UseCost);
+            UnitBelong.mana.Waste(useCost);
         }
 
-        protected void InvokeOnChanged()
+        public override void Get()
         {
-            OnChanged?.Invoke();
+            Player.Data.spells.Add(this);
         }
     }
 }

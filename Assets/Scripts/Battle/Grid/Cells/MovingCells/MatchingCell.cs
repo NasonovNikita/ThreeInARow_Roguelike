@@ -7,6 +7,7 @@ namespace Battle.Grid.Cells.MovingCells
 {
     public abstract class MatchingCell : MovingCell
     {
+        protected abstract int CountInRow { get; }
 
         public override bool BoxIsStable(Cell[,] box) =>
             GetCellsToUse().Count == 0;
@@ -33,7 +34,6 @@ namespace Battle.Grid.Cells.MovingCells
         protected virtual IEnumerator OnUsed()
         {
             OffScreenPoint.Instance.Hide(gameObject);
-            IsInGridBox = false;
             yield break;
         }
 

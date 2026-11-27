@@ -9,20 +9,20 @@ namespace Battle.Spells
         [SerializeField] private int damage;
 
         public override bool CantCast =>
-            BattleFlowManager.Instance.CurrentlyTurningUnit is not Player ||
-            Player.Data.money < UseCost;
+            BattleFlowManager.CurrentlyTurningUnit is not Player ||
+            Player.Data.money < useCost;
 
         public override string Description =>
             string.Format(descriptionKeyRef.Value, damage);
 
         protected override void Waste()
         {
-            Player.Data.money -= UseCost;
+            Player.Data.money -= useCost;
         }
 
         protected override void Action()
         {
-            for (var i = 0; i < UseCost; i++)
+            for (var i = 0; i < useCost; i++)
             {
                 var index = Random.Range(0, UnitBelong.Enemies.Count);
                 while (UnitBelong.Enemies[index] == null)

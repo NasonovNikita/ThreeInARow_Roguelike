@@ -15,7 +15,7 @@ namespace Treasure
     public class TreasureBox : MonoBehaviour
     {
         public LootItem treasure;
-        [SerializeField] private Button button;
+        [SerializeField] private Button button; // TODO place TryGet in editor
 
         public void Start()
         {

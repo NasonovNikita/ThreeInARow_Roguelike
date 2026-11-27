@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using Battle.Units;
 using Other;
@@ -12,46 +11,38 @@ namespace Battle.Grid.Cells
     /// </summary>
     public abstract class MovingCell : Cell, IPointerClickHandler
     {
-        public static MovingCell Chosen { get; private set; }
-
-        public event Action OnClicked;
+        private static MovingCell _chosen;
 
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left ||
                 !BattleFlowManager.Instance.AllowedToUseGrid) return;
-            
+
             
             BattleFlowManager.Instance.AddProcess(new SmartCoroutine(this, Choose)
                 .Start());
-            OnClicked?.Invoke();
-        }
-
-        public IEnumerator UnChoose()
-        {
-            yield return StartCoroutine(Choose());
         }
 
         public IEnumerator Choose()
         {
-            if (Chosen == null) // This is first one
+            if (_chosen == null) // This is first one
             {
-                Chosen = this;
+                _chosen = this;
                 yield return StartCoroutine(scaler.ScaleUp());
             }
-            else if (Chosen == this) // Tried to choose the same = unchoose
+            else if (_chosen == this) // Tried to choose the same = unchoose
             {
                 var coroutine = new SmartCoroutine(this,
                     () => scaler.Unscale());
-                Chosen = null;
+                _chosen = null;
                 coroutine.Start();
             }
-            else if (Grid.Instance.CellsAreNeighbours(Chosen, this)) // And switch
+            else if (Grid.Instance.CellsAreNeighbours(_chosen, this)) // And switch
             {
                 var scaleSecond = new SmartCoroutine(this,
                     scaler.ScaleUp);
                 var switchCells = new SmartCoroutine(this,
-                    () => SwitchCells(Chosen, this));
+                    () => SwitchCells(_chosen, this));
                 var unscaleCells = new SmartCoroutine(this,
                     UnscaleCells);
 
@@ -63,20 +54,20 @@ namespace Battle.Grid.Cells
                 yield return unscaleCells.Start();
             
                 
-                Grid.Instance.SwitchCells(this, Chosen);
+                Grid.Instance.SwitchCells(this, _chosen);
 
                 OnMoveDone();
-                Chosen.OnMoveDone();
+                _chosen.OnMoveDone();
 
-                Chosen = null;
+                _chosen = null;
             }
             else // Choose another one
             {
                 var unscaleFirst = new SmartCoroutine(this,
-                    () => Chosen.scaler.Unscale()).Start();
+                    () => _chosen.scaler.Unscale()).Start();
                 var unscaleSecond = new SmartCoroutine(this,
                     () => scaler.ScaleUp()).Start();
-                Chosen = this;
+                _chosen = this;
 
                 yield return unscaleFirst;
                 yield return unscaleSecond;
@@ -93,7 +84,7 @@ namespace Battle.Grid.Cells
             var scaleFirst = new SmartCoroutine(this,
                 () => scaler.Unscale()).Start();
             var scaleSecond = new SmartCoroutine(this,
-                () => Chosen.scaler.Unscale()).Start();
+                () => _chosen.scaler.Unscale()).Start();
 
             yield return scaleFirst;
             yield return scaleSecond;

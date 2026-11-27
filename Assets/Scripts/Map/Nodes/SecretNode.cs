@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Other;
-using UnityRandom = UnityEngine.Random;
+using Random = UnityEngine.Random;
 
 namespace Map.Nodes
 {
@@ -12,10 +12,9 @@ namespace Map.Nodes
 
         protected override void Action()
         {
-            UnityRandom.InitState(Seed);
+            Random.InitState(Seed);
 
-            var chosenRoom = Tools.Random.RandomChoose(Rooms);
-            chosenRoom?.Invoke();
+            // TODO Choose and create room from Rooms
 
             Tools.Random.ResetRandom();
         }
