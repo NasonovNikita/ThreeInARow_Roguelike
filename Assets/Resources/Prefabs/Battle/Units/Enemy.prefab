@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2104152135721967764, guid: 4eb56721f69a74544bb77b4f3d3b4b6b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.0009765625
+      value: 0.00024414062
       objectReference: {fileID: 0}
     - target: {fileID: 2480965503648212043, guid: 4eb56721f69a74544bb77b4f3d3b4b6b, type: 3}
       propertyPath: unit
@@ -300,6 +300,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -0.32
       objectReference: {fileID: 0}
+    - target: {fileID: 8084774054643670250, guid: 4eb56721f69a74544bb77b4f3d3b4b6b, type: 3}
+      propertyPath: unit
+      value: 
+      objectReference: {fileID: 9210170007692870374}
     - target: {fileID: 8604846959831588170, guid: 4eb56721f69a74544bb77b4f3d3b4b6b, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -340,21 +344,21 @@ MonoBehaviour:
     borderUp: 125
     value: 125
     onHealingMods:
-      modList: []
+      list: []
     onTakingDamageMods:
-      modList: []
+      list: []
   mana:
     borderUp: 0
     value: 0
     refillingMods:
-      modList: []
+      list: []
     wastingMods:
-      modList: []
+      list: []
   damage:
     borderUp: 14
     value: 14
     mods:
-      modList: []
+      list: []
   spells: []
   target: {fileID: 0}
   ai: {fileID: 4528978514573126716}
