@@ -9,7 +9,7 @@ namespace Knot.Localization.Editor
 {
     public class KnotTextKeyPickerPopup : KnotItemKeyPickerPopup
     {
-        protected KnotTextKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) 
+        protected KnotTextKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) 
             : base(items, state)
         {
 

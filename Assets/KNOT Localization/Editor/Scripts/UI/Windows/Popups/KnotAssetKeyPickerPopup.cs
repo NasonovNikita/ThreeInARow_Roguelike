@@ -11,7 +11,7 @@ namespace Knot.Localization.Editor
 {
     public class KnotAssetKeyPickerPopup : KnotItemKeyPickerPopup
     {
-        protected KnotAssetKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) 
+        protected KnotAssetKeyPickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) 
             : base(items, state)
         {
             

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Knot.Localization.Editor
 {
-    public class KnotLanguagesTreeView : TreeView
+    public class KnotLanguagesTreeView : TreeView<int>
     {
         internal static string DragAndDropDataName = $"{KnotEditorUtils.CorePrefix}.LanguageData";
 
@@ -42,29 +42,29 @@ namespace Knot.Localization.Editor
         private List<KnotLanguageTreeViewItem> _items = new List<KnotLanguageTreeViewItem>();
 
 
-        public KnotLanguagesTreeView(KnotDatabase dataBase, TreeViewState state) : base(state)
+        public KnotLanguagesTreeView(KnotDatabase dataBase, TreeViewState<int> state) : base(state)
         {
             Database = dataBase;
         }
 
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
-            TreeViewItem root = new TreeViewItem(-1, -1);
+            TreeViewItem<int> root = new TreeViewItem<int>(-1, -1);
 
             _items.Clear();
             if (Database != null)
                 for (int i = 0; i < Database.Languages.Count; i++)
                     _items.Add(new KnotLanguageTreeViewItem(i, Database.Languages[i]));
 
-            SetupParentsAndChildrenFromDepths(root, _items.Cast<TreeViewItem>().ToList());
+            SetupParentsAndChildrenFromDepths(root, _items.Cast<TreeViewItem<int>>().ToList());
 
             return root;
         }
         
-        protected override bool CanMultiSelect(TreeViewItem item) => false;
+        protected override bool CanMultiSelect(TreeViewItem<int> item) => false;
 
-        protected override bool CanBeParent(TreeViewItem item) => false;
+        protected override bool CanBeParent(TreeViewItem<int> item) => false;
 
         protected override void SelectionChanged(IList<int> selectedIds)
         {
@@ -133,7 +133,7 @@ namespace Knot.Localization.Editor
         }
     }
 
-    public class KnotLanguageTreeViewItem : TreeViewItem
+    public class KnotLanguageTreeViewItem : TreeViewItem<int>
     {
         public override Texture2D icon => KnotEditorUtils.GetIcon(KnotLanguagesTabPanel.LanguageIconName) as Texture2D;
         public override string displayName => Data.CultureInfo.GetDisplayName();

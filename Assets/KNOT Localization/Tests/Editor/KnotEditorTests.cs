@@ -30,7 +30,7 @@ namespace Knot.Localization.Tests.Editor
 
             string assetName = asset.GetType().Name;
 
-            AssetDatabase.CreateAsset(asset, $"Assets/{assetName}_test_{asset.GetInstanceID()}.asset");
+            AssetDatabase.CreateAsset(asset, $"Assets/{assetName}_test_{asset.GetEntityId()}.asset");
             AssetDatabase.SaveAssets();
         }
 

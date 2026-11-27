@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Knot.Localization.Editor
 {
-    public abstract class KnotKeysTreeView<TKeyView> : TreeView where TKeyView : KnotTreeViewKeyItem
+    public abstract class KnotKeysTreeView<TKeyView> : TreeView<int> where TKeyView : KnotTreeViewKeyItem
     {
         public static string DragAndDropKeyName => $"{KnotEditorUtils.CorePrefix}.{typeof(TKeyView).Name}";
 
@@ -59,13 +59,13 @@ namespace Knot.Localization.Editor
         private List<TKeyView> _keyViews = new List<TKeyView>();
 
 
-        protected KnotKeysTreeView(TreeViewState state): base(state)
+        protected KnotKeysTreeView(TreeViewState<int> state): base(state)
         {
             
         }
 
 
-        protected sealed override TreeViewItem BuildRoot()
+        protected sealed override TreeViewItem<int> BuildRoot()
         {
             _allKeyItems.Clear();
             _allKeyItems.AddRange(_keyViews);
@@ -74,9 +74,9 @@ namespace Knot.Localization.Editor
                 _allKeyItems.AddRange(GetAllKeyGroups(_allKeyItems));
             _allKeyItems.Sort();
             
-            TreeViewItem root = new TreeViewItem(-1, -1, "Root")
+            TreeViewItem<int> root = new TreeViewItem<int>(-1, -1, "Root")
             {
-                children = AllKeyItems.Cast<TreeViewItem>().ToList()
+                children = AllKeyItems.Cast<TreeViewItem<int>>().ToList()
             };
 
             SetupParentsAndChildrenFromDepths(root, root.children);
@@ -133,7 +133,7 @@ namespace Knot.Localization.Editor
             EditorGUI.LabelField(labelsRect, label, EditorStyles.miniLabel);
         }
 
-        protected override bool CanMultiSelect(TreeViewItem item)
+        protected override bool CanMultiSelect(TreeViewItem<int> item)
         {
             if (SelectedKeyItems.All(keyItem => keyItem is KnotTreeViewKeyItemGroup) &&
                 item is KnotTreeViewKeyItemGroup)
@@ -145,7 +145,7 @@ namespace Knot.Localization.Editor
             return false;
         }
 
-        protected sealed override bool CanBeParent(TreeViewItem item)
+        protected sealed override bool CanBeParent(TreeViewItem<int> item)
         {
             return true;
         }
@@ -230,7 +230,7 @@ namespace Knot.Localization.Editor
             base.KeyEvent();
         }
 
-        protected sealed override bool DoesItemMatchSearch(TreeViewItem item, string search)
+        protected sealed override bool DoesItemMatchSearch(TreeViewItem<int> item, string search)
         {
             return item is TKeyView keyView && (keyView.IsMatchSearch(search));
         }
@@ -297,7 +297,7 @@ namespace Knot.Localization.Editor
         }
     }
 
-    public abstract class KnotTreeViewKeyItem : TreeViewItem, IComparable<KnotTreeViewKeyItem>
+    public abstract class KnotTreeViewKeyItem : TreeViewItem<int>, IComparable<KnotTreeViewKeyItem>
     {
         public override string displayName
         {

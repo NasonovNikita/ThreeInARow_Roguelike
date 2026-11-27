@@ -33,7 +33,7 @@ namespace Knot.Localization.Editor
         private static HashSet<Type> _allAssetTypes;
 
 
-        protected KnotAssetTypePickerPopup(List<PickerTreeViewItem> items, TreeViewState state = null) : base(items, state)
+        protected KnotAssetTypePickerPopup(List<PickerTreeViewItem> items, TreeViewState<int> state = null) : base(items, state)
         {
             
         }
