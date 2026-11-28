@@ -27,9 +27,22 @@ namespace Battle
         public bool EndedWork => moves == 0;
         public event Action OnChanged;
 
+        private BattleFlowManager _flow;
+
         public void Init()
         {
-            BattleFlowManager.Instance.OnCycleEnd += Move;
+            _flow = BattleFlowManager.Instance;
+            // Re-init must not leave duplicate handlers behind.
+            _flow.OnCycleEnd -= Move;
+            _flow.OnCycleEnd += Move;
+        }
+
+        public void UnInit()
+        {
+            if (_flow == null) return;
+
+            _flow.OnCycleEnd -= Move;
+            _flow = null;
         }
 
         public event Action OnMove;
@@ -55,6 +68,12 @@ namespace Battle
             if (other.moves == 0) return;
 
             moves += other.moves;
+            OnChanged?.Invoke();
+        }
+
+        public void Reset(int newMoves)
+        {
+            moves = newMoves;
             OnChanged?.Invoke();
         }
     }

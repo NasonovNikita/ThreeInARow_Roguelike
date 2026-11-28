@@ -42,8 +42,12 @@ namespace Battle.Grid.Cells
 
             unit.hp.onTakingDamageMods.Add(new Shield(shieldCount));
 
-            _counter = new MoveCounter(cooldownMoves);
-            _counter.Init();
+            _counter.Reset(cooldownMoves);
+        }
+
+        private void OnDestroy()
+        {
+            _counter?.UnInit();
         }
     }
 }
