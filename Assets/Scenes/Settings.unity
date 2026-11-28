@@ -612,9 +612,9 @@ PrefabInstance:
       propertyPath: m_FillAmount
       value: 0.24
       objectReference: {fileID: 0}
-    - target: {fileID: 5152778713802443658, guid: 29a169bf787dbc744a193655533fa0a3, type: 3}
-      propertyPath: currentField
-      value: difficulty
+    - target: {fileID: 90702326778356548, guid: 29a169bf787dbc744a193655533fa0a3, type: 3}
+      propertyPath: setting
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
