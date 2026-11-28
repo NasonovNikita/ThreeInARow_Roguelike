@@ -176,7 +176,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 248435858}
-  - component: {fileID: 248435857}
   m_Layer: 0
   m_Name: SettingsManager
   m_TagString: Untagged
@@ -184,18 +183,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &248435857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 248435856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4081e6826eec99644b18f5156fc1ec8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &248435858
 Transform:
   m_ObjectHideFlags: 0
