@@ -12,7 +12,7 @@ namespace Battle.UI
 
         public void Awake()
         {
-            _pickerManager = FindFirstObjectByType<PickerManager>();
+            _pickerManager = FindAnyObjectByType<PickerManager>();
             enemy.OnDied += () => _pickerManager.OnPickerDestroyed(this);
         }
 

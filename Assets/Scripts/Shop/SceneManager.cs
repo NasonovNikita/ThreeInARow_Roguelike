@@ -19,7 +19,7 @@ namespace Shop
 
             GameSave.Save();
 
-            var goodBoxes = FindObjectsByType<GoodBox>(FindObjectsSortMode.None);
+            var goodBoxes = FindObjectsByType<GoodBox>();
             for (var i = 0; i < Goods.Count && i < 4; i++) goodBoxes[i].good = Goods[i];
             Tools.InstantiateAll(Goods);
             if (Goods.Count == 0)

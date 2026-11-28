@@ -26,7 +26,7 @@ namespace Battle.Spells
         public virtual void Init(Unit unit)
         {
             UnitBelong = unit;
-            BattleFlowManager = FindFirstObjectByType<BattleFlowManager>();
+            BattleFlowManager = FindAnyObjectByType<BattleFlowManager>();
         }
 
         /// <summary>   The same as <see cref="Cast"/> but also checks if it's Player's turn.   </summary>

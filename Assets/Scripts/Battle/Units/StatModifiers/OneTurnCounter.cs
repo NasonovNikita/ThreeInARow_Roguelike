@@ -1,7 +1,9 @@
+using System;
 using Other;
 
 namespace Battle.Units.StatModifiers
 {
+    [Serializable]
     public abstract class OneTurnCounter : UnitModifier
     {
         protected readonly Counter Counter;

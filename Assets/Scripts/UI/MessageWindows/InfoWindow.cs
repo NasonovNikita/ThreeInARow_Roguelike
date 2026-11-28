@@ -72,9 +72,9 @@ namespace UI.MessageWindows
             var height = WindowSize.y;
             var width = WindowSize.x;
             var screenHeight =
-                FindFirstObjectByType<CanvasScaler>().referenceResolution.y;
+                FindAnyObjectByType<CanvasScaler>().referenceResolution.y;
             var screenWidth =
-                FindFirstObjectByType<CanvasScaler>().referenceResolution.x;
+                FindAnyObjectByType<CanvasScaler>().referenceResolution.x;
 
             // Choose side (left/right) near pointer in Y axis
             if (y - height / 2 <= -screenHeight / 2 ||

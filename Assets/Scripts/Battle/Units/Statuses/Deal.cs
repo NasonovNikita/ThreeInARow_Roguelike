@@ -40,7 +40,7 @@ namespace Battle.Units.Statuses
         {
             usedSpells = false;
             BelongingUnit.OnSpellCasted += () => usedSpells = true;
-            Object.FindFirstObjectByType<BattleFlowManager>().OnBattleEnd +=
+            Object.FindAnyObjectByType<BattleFlowManager>().OnBattleEnd +=
                 CheckAndAddMod;
             base.Init(unit);
         }

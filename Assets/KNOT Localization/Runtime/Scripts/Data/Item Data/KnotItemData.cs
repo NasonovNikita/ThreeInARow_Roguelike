@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Knot.Localization.Data
 {
+    [Serializable]
     public abstract partial class KnotItemData : ICloneable, IComparable<KnotItemData>
     {
         public string Key

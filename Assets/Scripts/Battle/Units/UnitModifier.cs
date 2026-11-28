@@ -1,9 +1,11 @@
+using System;
 using Battle.Modifiers;
 using Battle.UI.ModsDisplaying;
 using UnityEngine;
 
 namespace Battle.Units
 {
+    [Serializable]
     public abstract class UnitModifier : Modifier, IModIconModifier
     {
         protected Unit BelongingUnit;

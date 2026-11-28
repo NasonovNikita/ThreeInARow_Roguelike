@@ -26,6 +26,7 @@ namespace Battle.Grid
         /// A [,] array with cells in Grid as-they-are.
         /// Invariant: cells are stored the same as they are in Grid visually in game.
         /// <remarks>Don't change directly!</remarks>
+        [NonSerialized]
         public Cell[,] Box;
 
         public static Grid Instance { get; private set; }

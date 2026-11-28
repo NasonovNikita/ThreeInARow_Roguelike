@@ -1,5 +1,5 @@
+using System;
 using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 
 namespace Core.Saves
@@ -8,25 +8,22 @@ namespace Core.Saves
     {
         private static string Path => Application.persistentDataPath;
 
-        public static void Save(SaveObject data, string path)
-        {
-            var formatter = new BinaryFormatter();
-            var stream = new FileStream(Path + path, FileMode.Create);
-
-            formatter.Serialize(stream, data);
-            stream.Close();
-        }
+        public static void Save(SaveObject data, string path) =>
+            File.WriteAllText(Path + path, JsonUtility.ToJson(data));
 
         public static T Load<T>(string path) where T : SaveObject
         {
             if (!File.Exists(Path + path)) return null;
 
-            var formatter = new BinaryFormatter();
-            var stream = new FileStream(Path + path, FileMode.Open);
-            var data = formatter.Deserialize(stream) as T;
-            stream.Close();
-
-            return data;
+            try
+            {
+                return JsonUtility.FromJson<T>(File.ReadAllText(Path + path));
+            }
+            catch (ArgumentException)
+            {
+                // Old binary saves are not valid JSON. Treat them as missing.
+                return null;
+            }
         }
     }
 }
