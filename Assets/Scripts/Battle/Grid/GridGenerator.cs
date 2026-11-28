@@ -25,7 +25,18 @@ namespace Battle.Grid
 
         public void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
+        }
+
+        public void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Init()
@@ -143,16 +154,16 @@ namespace Battle.Grid
         {
             var successVariants = new List<(int, int)>();
 
-            foreach (var x in Enumerable.Range(0, Grid.Instance.sizeX))
+            foreach (var y in Enumerable.Range(0, Grid.Instance.sizeY))
             {
-                foreach (var y in Enumerable.Range(0, Grid.Instance.sizeY))
+                foreach (var x in Enumerable.Range(0, Grid.Instance.sizeX))
                 {
-                    if (!Grid.Instance.Box[x, y].IsInGridBox || Grid.Instance.Box[x, y].IsSameType(cell)) continue;
+                    if (!Grid.Instance.Box[y, x].IsInGridBox || Grid.Instance.Box[y, x].IsSameType(cell)) continue;
                     
-                    var second = Grid.Instance.Box[x, y];
+                    var second = Grid.Instance.Box[y, x];
                     Grid.Instance.SwitchCellsMuted(cell, second);
                     if (BoxIsStable)
-                        successVariants.Add((x, y));
+                        successVariants.Add((y, x));
                     Grid.Instance.SwitchCellsMuted(cell, second);
                 }
             }

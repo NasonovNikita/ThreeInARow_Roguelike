@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
 namespace Battle.Grid
@@ -20,11 +19,11 @@ namespace Battle.Grid
         /// </summary>
         public int Size => sizeX * sizeY;
 
-        private ObjectPool<Cell> _cellPool;
         private RectTransform[,] _points;
 
         /// A [,] array with cells in Grid as-they-are.
         /// Invariant: cells are stored the same as they are in Grid visually in game.
+        /// Indexing convention: <c>Box[y, x]</c>, where <c>y &lt; sizeY</c> and <c>x &lt; sizeX</c>.
         /// <remarks>Don't change directly!</remarks>
         [NonSerialized]
         public Cell[,] Box;
@@ -40,7 +39,18 @@ namespace Battle.Grid
 
         public void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
+        }
+
+        public void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Init()
@@ -80,11 +90,6 @@ namespace Battle.Grid
                 (Box[x2, y2], Box[x1, y1]);
         }
 
-        public void InvokeSwitchCells()
-        {
-            
-        }
-
         /// <summary>
         /// Removes old cell and sets a new one in
         /// <see cref="Box"/>[i, j].
@@ -95,16 +100,6 @@ namespace Battle.Grid
 
             Box[i, j] = newCell;
             newCell.IsInGridBox = true;
-        }
-
-        /// <summary>
-        /// The same as <see cref="SetCell"/> but also invokes <see cref="OnChanged"/>.
-        /// </summary>
-        public void SetCellInvoked(Cell newCell, int i, int j)
-        {
-            SetCell(newCell, i, j);
-            
-            OnChanged?.Invoke();
         }
 
         public void InitGrid()
