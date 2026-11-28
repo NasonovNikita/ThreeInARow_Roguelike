@@ -18,8 +18,7 @@ namespace Map.PlotRooms
 
         public void Start()
         {
-            CurrentText = plot.text.Value;
-            OnChanged?.Invoke();
+            ShowCurrentPlot();
         }
 
         public event Action OnChanged;
@@ -30,6 +29,11 @@ namespace Map.PlotRooms
 
             if (index != plot.next.Count) plot = plot.next[index];
 
+            ShowCurrentPlot();
+        }
+
+        private void ShowCurrentPlot()
+        {
             CurrentText = plot.text.Value;
             CurrentActions = plot.actions.Select(action => AllActions[action]).ToList();
 
