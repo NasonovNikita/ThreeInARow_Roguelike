@@ -27,16 +27,17 @@ namespace Shop
             if (target is Spell spell)
                 switch (Player.Data.spells.Count)
                 {
-                    case > 4:
+                    case > Player.MaxSpells:
                         throw new Exception(
-                            "Player has more then 4 spells. He couldn't have them normally");
-                    case 4:
+                            $"Player has more then {Player.MaxSpells} spells. He couldn't have them normally");
+                    case Player.MaxSpells:
                         SpellGettingWarningWindow.Create(spell, () =>
                         {
-                            if (Player.Data.money < price) return;
+                            if (Player.Data.money < price) return false;
 
                             Player.Data.money -= price;
                             onBuy?.Invoke();
+                            return true;
                         });
                         return;
                 }

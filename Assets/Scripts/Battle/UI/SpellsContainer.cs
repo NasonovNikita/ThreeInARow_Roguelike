@@ -10,12 +10,13 @@ namespace Battle.UI
     {
         public void Start()
         {
-            var player = FindAnyObjectByType<Player>();
+            var player = Player.Instance;
             if (player == null) return;
 
             var spellButtons = GetComponentsInChildren<Button>();
             for (var i = 0;
-                 i < player.spells.Count && i < 4 && i < spellButtons.Length;
+                 i < player.spells.Count && i < Player.MaxSpells &&
+                 i < spellButtons.Length;
                  i++)
             {
                 var button = spellButtons[i];

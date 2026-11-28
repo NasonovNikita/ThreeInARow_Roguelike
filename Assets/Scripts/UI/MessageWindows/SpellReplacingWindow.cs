@@ -16,11 +16,11 @@ namespace UI.MessageWindows
 
         public void Start()
         {
-            if (Player.Data.spells.Count != 4)
+            if (Player.Data.spells.Count != Player.MaxSpells)
                 throw new Exception(
-                    "Player must have 4 spells if this window is created");
+                    $"Player must have {Player.MaxSpells} spells if this window is created");
 
-            for (var i = 0; i < 4; i++)
+            for (var i = 0; i < Player.MaxSpells; i++)
             {
                 var index = i;
                 buttons[i].InitButton(() => ReplaceSpell(index),

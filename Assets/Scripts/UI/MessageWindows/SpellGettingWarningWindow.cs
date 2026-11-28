@@ -9,9 +9,9 @@ namespace UI.MessageWindows
     public class SpellGettingWarningWindow : MonoBehaviour
     {
         private Spell _gettingSpell;
-        private Action _onYes;
+        private Func<bool> _onYes;
 
-        public static void Create(Spell spell, Action onYes = null)
+        public static void Create(Spell spell, Func<bool> onYes = null)
         {
             var window =
                 Tools.InstantiateUI(PrefabsContainer.Instance.spellGettingWarningWindow);
@@ -21,7 +21,12 @@ namespace UI.MessageWindows
 
         public void Yes()
         {
-            _onYes?.Invoke();
+            if (_onYes != null && !_onYes())
+            {
+                Close();
+                return;
+            }
+
             SpellReplacingWindow.Create(_gettingSpell);
             Close();
         }

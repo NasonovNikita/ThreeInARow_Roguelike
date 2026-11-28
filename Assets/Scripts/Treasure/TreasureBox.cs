@@ -15,7 +15,7 @@ namespace Treasure
     public class TreasureBox : MonoBehaviour
     {
         public LootItem treasure;
-        [SerializeField] private Button button; // TODO place TryGet in editor
+        [SerializeField] private Button button;
 
         public void Start()
         {
@@ -34,11 +34,15 @@ namespace Treasure
             if (treasure is Spell spell)
                 switch (Player.Data.spells.Count)
                 {
-                    case > 4:
+                    case > Player.MaxSpells:
                         throw new Exception(
-                            "Player has more then 4 spells. He couldn't have them normally");
-                    case 4:
-                        SpellGettingWarningWindow.Create(spell, OnGet);
+                            $"Player has more then {Player.MaxSpells} spells. He couldn't have them normally");
+                    case Player.MaxSpells:
+                        SpellGettingWarningWindow.Create(spell, () =>
+                        {
+                            OnGet();
+                            return true;
+                        });
                         return;
                 }
 
