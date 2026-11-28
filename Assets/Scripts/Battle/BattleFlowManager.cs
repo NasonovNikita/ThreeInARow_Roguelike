@@ -41,19 +41,22 @@ namespace Battle
 
         private bool _battleEnded;
 
-
-        // Was used before. Will be kept to possibly use in some mechanics.
-        // ReSharper disable once MemberCanBePrivate.Global
-        public int CyclesDone { get; private set; }
-
         public void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
         }
 
         public void OnDestroy()
         {
             BattleEnd();
+
+            if (Instance == this) Instance = null;
         }
 
         public event Action OnBattleStart;
@@ -159,7 +162,6 @@ namespace Battle
             }
 
             OnCycleEnd?.Invoke();
-            CyclesDone++;
 
             yield return new WaitUntil(() => _states.Peek() != BattleState.Processing);
             _states.Pop();

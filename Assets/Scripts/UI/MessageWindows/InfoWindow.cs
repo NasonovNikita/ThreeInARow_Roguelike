@@ -8,7 +8,7 @@ namespace UI.MessageWindows
     /// </summary>
     public class InfoWindow : MonoBehaviour
     {
-        public static InfoWindow Instance;
+        public static InfoWindow Instance { get; private set; }
         [SerializeField] private GameObject windowPrefab;
         private RectTransform _textTransform;
         private GameObject _window;

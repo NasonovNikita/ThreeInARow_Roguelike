@@ -17,7 +17,18 @@ namespace Battle.UI
 
         public void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
+        }
+
+        public void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void SetPlayerTurn()

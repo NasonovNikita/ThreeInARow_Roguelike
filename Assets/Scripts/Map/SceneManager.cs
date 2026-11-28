@@ -16,9 +16,20 @@ namespace Map
 
         public void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
 
             GameSave.Save();
+        }
+
+        public void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Start()

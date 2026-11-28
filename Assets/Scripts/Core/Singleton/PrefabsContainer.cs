@@ -10,7 +10,7 @@ namespace Core.Singleton
 {
     public class PrefabsContainer : MonoBehaviour
     {
-        public static PrefabsContainer Instance;
+        public static PrefabsContainer Instance { get; private set; }
 
         public InventoryItem inventoryItem;
 
