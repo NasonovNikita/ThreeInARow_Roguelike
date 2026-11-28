@@ -74,7 +74,6 @@ namespace Battle.Grid.Cells
             }
         }
 
-        // Maybe redundant
         protected virtual void OnMoveDone()
         {
         }

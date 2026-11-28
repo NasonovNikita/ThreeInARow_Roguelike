@@ -19,7 +19,7 @@ namespace UI
         private bool _spentTime;
         private float _timeEnter;
 
-        private float TmeBeforeAct =>
+        private float TimeBeforeAct =>
             waitBeforeShowTime != 0 ? waitBeforeShowTime : StandardWaitTime;
 
         private float TimeIn => _isInside ? Time.time - _timeEnter : 0;
@@ -39,7 +39,7 @@ namespace UI
 
         public void Update()
         {
-            if (actAfterTime && !_spentTime && TimeIn > TmeBeforeAct)
+            if (actAfterTime && !_spentTime && TimeIn > TimeBeforeAct)
             {
                 OnTimeSpent();
                 _spentTime = true;

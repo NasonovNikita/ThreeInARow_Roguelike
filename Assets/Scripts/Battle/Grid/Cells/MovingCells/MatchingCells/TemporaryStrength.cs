@@ -25,12 +25,6 @@ namespace Battle.Grid.Cells.MovingCells.MatchingCells
             var shield = new Units.StatModifiers.Shield(shieldCount);
             BattleFlowManager.Instance.CurrentlyTurningUnit.hp.onTakingDamageMods
                 .Add(shield);
-            
-            // var counter = new MoveCounter(1);
-            //
-            // counter.OnMove += () =>
-            //     BattleFlowManager.Instance.CurrentlyTurningUnit.hp.onTakingDamageMods.Add(
-            //         new HpDamageMoveMod(debuffAmount, 1));
 
             BattleFlowManager.Instance.OnCycleEnd += GiveDebuff;
             return;

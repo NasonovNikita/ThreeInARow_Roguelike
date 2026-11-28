@@ -21,7 +21,7 @@ namespace UI
 
             if (healing is Healing healingSpell && _btn != null)
             {
-                var spell = (Healing)Instantiate(healingSpell);
+                var spell = Instantiate(healingSpell);
                 _btn.onClick.AddListener(spell.MapCast);
                 _btn.GetComponentInChildren<Text>().text =
                     $"{spell.Title} {spell.useCost}";

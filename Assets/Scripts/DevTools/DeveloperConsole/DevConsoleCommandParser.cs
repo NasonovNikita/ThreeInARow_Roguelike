@@ -90,9 +90,7 @@ namespace DevTools.DeveloperConsole
             {
                 "GiveStatusMod", new CommandInfo(
                     "Gives specified status to unit\n",
-                    $"GiveStatusMod ~{UnitArgInfo} " +
-                    "~{name (type \"ModInfo ~mods\" for list of mods)} " +
-                    "if needed: ~[args (type \"ModInfo ~{modName} ~args\" to get info about mod's arguments)]")
+                    $"GiveStatusMod ~{UnitArgInfo} ~{{name}} if needed: ~[args]")
             },
 
             {
@@ -101,15 +99,7 @@ namespace DevTools.DeveloperConsole
                     $"GiveStatMod ~{UnitArgInfo} " +
                     "~{stat: hp/mana/damage}" +
                     "~{modList (know names for each stat specifically)}" +
-                    "~{name (type \"ModInfo ~mods\" for list of mods)} " +
-                    "if needed: ~[args (type \"ModInfo ~{modName} ~args\" to get info about mod's arguments)]")
-            },
-
-            {
-                "ModInfo", new CommandInfo(
-                    "Shows info about mods and it's arguments",
-                    "ModInfo ~mods for list of mods\n" +
-                    "ModInfo ~{mod} optional: ~{description/args")
+                    "~{name} if needed: ~[args]")
             }
         };
 

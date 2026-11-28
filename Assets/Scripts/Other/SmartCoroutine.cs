@@ -21,7 +21,6 @@ namespace Other
         /// </summary>
         [CanBeNull] public SmartCoroutine Next;
 
-        // Decide if needed as public
         public bool Finished { get; private set; } = true;
 
         public SmartCoroutine(

@@ -14,8 +14,6 @@ namespace Battle.Grid.Cells.MovingCells.MatchingCells
         [SerializeField] private int addition;
         [SerializeField] private int timesToIncrease;
 
-        [SerializeField] private int count;
-        
         public override string Description => descriptionKeyRef.Value.FormatByKeys(
             new Dictionary<string, object>
             {
