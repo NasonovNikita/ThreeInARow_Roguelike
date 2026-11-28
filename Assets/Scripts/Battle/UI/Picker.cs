@@ -8,19 +8,19 @@ namespace Battle.UI
     {
         public Enemy enemy;
 
-        private PickerManager _pickerManager;
-
-        public void Awake()
+        public void Start()
         {
-            _pickerManager = FindAnyObjectByType<PickerManager>();
+            if (enemy == null) return;
 
-            if (enemy != null && _pickerManager != null)
-                enemy.OnDied += () => _pickerManager.OnPickerDestroyed(this);
+            var pickerManager = PickerManager.Instance;
+
+            if (pickerManager != null)
+                enemy.OnDied += () => pickerManager.OnPickerDestroyed(this);
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            _pickerManager.Pick(this);
+            PickerManager.Instance.Pick(this);
         }
     }
 }
