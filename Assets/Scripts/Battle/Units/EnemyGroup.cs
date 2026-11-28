@@ -21,7 +21,8 @@ namespace Battle.Units
         [SerializeField] public bool isBoss;
 
         public int Difficulty => difficulty;
-        public List<Enemy> Enemies => new(enemies);
+        public List<Enemy> Enemies =>
+            enemies is null ? new List<Enemy>() : new List<Enemy>(enemies);
         public int Reward => reward;
     }
 }

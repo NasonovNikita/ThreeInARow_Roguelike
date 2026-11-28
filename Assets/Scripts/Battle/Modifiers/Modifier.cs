@@ -27,8 +27,8 @@ namespace Battle.Modifiers
 
         protected T CreateChangeableSubSystem<T>(T changeAble) where T : IChangeAble
         {
-            InitChangeAble(changeAble);
             ChangeAblesToInitialize.Add(changeAble);
+            InitChangeAble(changeAble);
 
             return changeAble;
         }
@@ -45,8 +45,15 @@ namespace Battle.Modifiers
             OnChanged?.Invoke();
         }
 
+        private readonly HashSet<IChangeAble> _initializedChangeAbles = new();
+
         private void InitChangeAble(IChangeAble changeAble)
         {
+            // Sub-changeables are initialized once per instance: repeating it would
+            // subscribe them to BattleFlowManager twice. Saved modifiers are rebuilt
+            // from their item when a save is loaded, so they start with a clean set.
+            if (!_initializedChangeAbles.Add(changeAble)) return;
+
             changeAble.OnChanged += () => OnChanged?.Invoke();
             (changeAble as IInitiated)?.Init();
         }

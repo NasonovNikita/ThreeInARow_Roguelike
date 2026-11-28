@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,8 +51,17 @@ namespace Battle.Grid.Cells.MovingCells
 
         private void RefillGrid()
         {
-            GridGenerator.Instance.ReplaceCellsByCoordinates(
-                _cellsCoordinates);
+            try
+            {
+                GridGenerator.Instance.ReplaceCellsByCoordinates(
+                    _cellsCoordinates);
+            }
+            catch (OperationCanceledException)
+            {
+                // No stable replacement was found; rebuild the whole grid instead
+                // of leaving it in the last tried state.
+                GridGenerator.Instance.Init();
+            }
         }
 
         private List<(int, int)> GetCellsCoordinates() =>

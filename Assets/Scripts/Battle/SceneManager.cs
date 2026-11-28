@@ -28,6 +28,14 @@ namespace Battle
 
         public void Awake()
         {
+            if (EnemyGroup == null)
+            {
+                Debug.LogError(
+                    "Battle scene started without an enemy group; returning to the map.");
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Map");
+                return;
+            }
+
             GameSave.Save();
 
             InitEnemies();
@@ -35,6 +43,8 @@ namespace Battle
 
         public void Start()
         {
+            if (EnemyGroup == null) return;
+
             AudioManager.Instance.StopAll();
             AudioManager.Instance.Play(AudioEnum.Battle);
 

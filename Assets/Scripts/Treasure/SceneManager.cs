@@ -15,7 +15,8 @@ namespace Treasure
             GameSave.Save();
 
             var treasureBox = FindAnyObjectByType<TreasureBox>();
-            treasureBox.treasure = Treasure;
+            if (treasureBox != null)
+                treasureBox.treasure = Treasure;
 
             AudioManager.Instance.Play(AudioEnum.Treasure);
         }

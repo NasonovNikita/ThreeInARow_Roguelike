@@ -27,7 +27,6 @@ namespace Battle.Units.Statuses
 
         public override void Init(Unit unit)
         {
-            Debug.unityLogger.Log("a");
             unit.hp.OnValueChanged += _ => CheckAndApply();
 
             base.Init(unit);
@@ -44,7 +43,7 @@ namespace Battle.Units.Statuses
         protected override void HiddenConcat(Modifier other)
         {
             chance += ((Immortality)other).chance;
-            chance = Math.Max(chance, 100);
+            chance = Math.Min(chance, 100);
         }
     }
 }

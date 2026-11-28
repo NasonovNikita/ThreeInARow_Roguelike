@@ -15,11 +15,12 @@ namespace Battle.Spells
 
         protected override void Action()
         {
+            var enemies = UnitBelong.Enemies;
             var nulls = 0;
-            for (var i = 0; i < UnitBelong.Enemies.Count; i++)
+            for (var i = 0; i < enemies.Count; i++)
             {
                 var damage = (int)(dmg * Math.Pow(rise, i - nulls));
-                var enemy = UnitBelong.Enemies[i];
+                var enemy = enemies[i];
                 if (enemy == null)
                 {
                     nulls += 1;

@@ -35,12 +35,15 @@ namespace Battle.Grid.Cells
         
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (_counter.Moves > 0 && BattleFlowManager.Instance.AllowedToUseGrid) return;
+            if (_counter.Moves > 0 || !BattleFlowManager.Instance.AllowedToUseGrid) return;
 
-            BattleFlowManager.Instance.CurrentlyTurningUnit.hp.onTakingDamageMods.Add(
-                new Shield(shieldCount));
+            var unit = BattleFlowManager.Instance.CurrentlyTurningUnit;
+            if (unit == null) return;
+
+            unit.hp.onTakingDamageMods.Add(new Shield(shieldCount));
 
             _counter = new MoveCounter(cooldownMoves);
+            _counter.Init();
         }
     }
 }

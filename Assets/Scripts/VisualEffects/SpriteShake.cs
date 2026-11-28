@@ -29,7 +29,9 @@ namespace VisualEffects
 
         private IEnumerator ShakeRoutine()
         {
-            for (var elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            for (var elapsed = 0f;
+                 elapsed < duration && target != null;
+                 elapsed += Time.unscaledDeltaTime)
             {
                 var amount = decay.Evaluate(Mathf.Clamp01(elapsed / duration)) * maxAngle;
                 target.localRotation =
@@ -37,7 +39,7 @@ namespace VisualEffects
                 yield return null;
             }
 
-            target.localRotation = _baseRotation;
+            if (target != null) target.localRotation = _baseRotation;
             _routine = null;
         }
 

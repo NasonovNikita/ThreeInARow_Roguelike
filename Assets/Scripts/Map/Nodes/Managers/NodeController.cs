@@ -16,6 +16,8 @@ namespace Map.Nodes.Managers
 
         [NonSerialized] public bool Unlocked; // For debug
 
+        public int NodeCount => _nodes.Count;
+
         public static NodeController Instance { get; private set; }
 
         private Node CurrentNode => _nodes[CurrentNodeIndex];
@@ -96,7 +98,8 @@ namespace Map.Nodes.Managers
         private void HideNodes()
         {
             foreach (var node in _nodes)
-                node?.gameObject.SetActive(false);
+                if (node != null)
+                    node.gameObject.SetActive(false);
         }
     }
 }

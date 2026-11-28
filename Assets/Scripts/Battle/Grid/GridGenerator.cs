@@ -41,13 +41,21 @@ namespace Battle.Grid
         /// <seealso cref="ReplaceCellsByCoordinates"/>
         private void Generate()
         {
+            const int maxTries = 1000;
+
             Grid.Instance.CreateEmptyBox();
 
+            var tries = 0;
             do
             {
                 for (var i = 0; i < Grid.Instance.sizeY; i++)
                 for (var j = 0; j < Grid.Instance.sizeX; j++)
                     Grid.Instance.SetCell(RandomCell, i, j);
+
+                if (tries++ <= maxTries) continue;
+
+                throw new OperationCanceledException(
+                    "Couldn't generate a stable grid. Too many attempts");
             } while (!BoxIsStable);
         }
 
@@ -94,24 +102,22 @@ namespace Battle.Grid
         public void ReplaceCellsByCoordinates(List<(int, int)> coordinates)
         {
             const int maxTries = 1000;
-            var tries = 0;
+            const int successVariantsToCollect = 20;
 
+            var cellTypes = Player.Data.cells.ToArray();
             var successVariants = new List<Cell[]>();
 
-            foreach (var variant in Tools.Repeat(Player.Data.cells.ToArray(),
-                         coordinates.Count).OrderBy(_ => Random.Range(0, 10000)))
+            for (var tries = 0;
+                 tries < maxTries && successVariants.Count < successVariantsToCollect;
+                 tries++)
             {
-                tries++;
-                for (var i = 0; i < coordinates.Count; i++)
-                    Grid.Instance.SetCell(CellPool.Instance.Acquire(variant[i]),
-                        coordinates[i].Item1, coordinates[i].Item2);
+                var variant = new Cell[coordinates.Count];
+                for (var i = 0; i < variant.Length; i++)
+                    variant[i] = cellTypes[Random.Range(0, cellTypes.Length)];
+
+                ApplyVariant(variant, coordinates);
 
                 if (BoxIsStable) successVariants.Add(variant);
-                if (tries < maxTries) continue;
-
-                Debug.unityLogger.LogWarning("Grid", new WarningException(
-                    "Too many variants to iterate. Some will be skipped."));
-                break;
             }
 
             if (successVariants.Count == 0)
@@ -120,11 +126,17 @@ namespace Battle.Grid
 
             var chosenVariant = Tools.Random.RandomChoose(successVariants);
 
-            for (var i = 0; i < coordinates.Count; i++)
-                Grid.Instance.SetCell(CellPool.Instance.Acquire(chosenVariant[i]),
-                    coordinates[i].Item1, coordinates[i].Item2);
-            
+            ApplyVariant(chosenVariant, coordinates);
+
             Grid.Instance.InitGrid();
+        }
+
+        private static void ApplyVariant(IReadOnlyList<Cell> variant,
+            IReadOnlyList<(int, int)> coordinates)
+        {
+            for (var i = 0; i < coordinates.Count; i++)
+                Grid.Instance.SetCell(CellPool.Instance.Acquire(variant[i]),
+                    coordinates[i].Item1, coordinates[i].Item2);
         }
 
         public Cell CellToShuffleWith(Cell cell)

@@ -20,17 +20,19 @@ namespace Audio
 
         public void Update()
         {
+            if (_source == null || Globals.Instance == null) return;
+
             _source.volume = Globals.Instance.volume * volumeRatio / 100;
         }
 
         public void Play()
         {
-            _source.Play();
+            _source?.Play();
         }
 
         public void Stop()
         {
-            _source.Stop();
+            _source?.Stop();
         }
     }
 }

@@ -30,10 +30,11 @@ namespace Battle.Units
         {
             Instance = this;
 
-            hp.OnValueChanged += _ => AudioManager.Instance.Play(AudioEnum.PlayerHit);
-
             RefillMoves();
             Load();
+
+            hp.OnValueChanged += _ => AudioManager.Instance.Play(AudioEnum.PlayerHit);
+
             base.Awake();
         }
 
@@ -100,7 +101,10 @@ namespace Battle.Units
 
         private void Save()
         {
-            Data = PlayerData.NewData(this, Data);
+            var oldData = Data;
+            Data = PlayerData.NewData(this, oldData);
+
+            if (oldData != null) Destroy(oldData);
         }
     }
 }

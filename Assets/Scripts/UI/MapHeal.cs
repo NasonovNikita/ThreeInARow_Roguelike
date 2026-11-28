@@ -16,16 +16,17 @@ namespace UI
 
         public void Start()
         {
-            if (Player.Data.spells.Exists(spell => spell is Healing))
+            var spells = Player.Data != null ? Player.Data.spells : null;
+            var healing = spells?.Find(spell => spell is Healing);
+
+            if (healing is Healing healingSpell && _btn != null)
             {
-                var spell =
-                    (Healing)Instantiate(
-                        Player.Data.spells.Find(spell => spell is Healing));
+                var spell = (Healing)Instantiate(healingSpell);
                 _btn.onClick.AddListener(spell.MapCast);
                 _btn.GetComponentInChildren<Text>().text =
                     $"{spell.Title} {spell.useCost}";
             }
-            else
+            else if (_btn != null)
             {
                 Destroy(_btn.gameObject);
             }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Battle.Modifiers;
@@ -16,7 +17,8 @@ namespace Battle.Grid.Cells.MovingCells
         private List<Cell> _currentNeighbours = new();
 
         private int XBonus =>
-            Grid.Instance.GetCellNeighbours(this).Exists(cell => cell.IsSameType(this))
+            Grid.Instance.GetCellNeighbours(this)
+                .Exists(cell => cell != this && cell.IsSameType(this))
                 ? xBonus
                 : xBonus * xBonus;
 
@@ -25,14 +27,31 @@ namespace Battle.Grid.Cells.MovingCells
 
         public void OnEnable()
         {
-            UpdateNeighbours();
+            if (Grid.Instance == null) return;
 
             Grid.Instance.OnChanged += UpdateNeighbours;
+
+            UpdateNeighbours();
+        }
+
+        public void OnDisable()
+        {
+            if (Grid.Instance != null)
+                Grid.Instance.OnChanged -= UpdateNeighbours;
         }
 
         private void UpdateNeighbours()
         {
-            var neighbours = Grid.Instance.GetCellNeighbours(this);
+            List<Cell> neighbours;
+            try
+            {
+                neighbours = Grid.Instance.GetCellNeighbours(this);
+            }
+            catch (InvalidOperationException)
+            {
+                // The cell is not placed in the grid yet (e.g. pool instantiation).
+                return;
+            }
 
             var oldNeighbours =
                 _currentNeighbours.Where(cell => !neighbours.Contains(cell));

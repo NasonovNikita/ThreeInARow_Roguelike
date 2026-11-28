@@ -11,16 +11,24 @@ namespace Battle.UI
         public void Start()
         {
             var player = FindAnyObjectByType<Player>();
+            if (player == null) return;
+
             var spellButtons = GetComponentsInChildren<Button>();
-            for (var i = 0; i < player.spells.Count && i < 4; i++)
+            for (var i = 0;
+                 i < player.spells.Count && i < 4 && i < spellButtons.Length;
+                 i++)
             {
                 var button = spellButtons[i];
                 var spell = player.spells[i];
                 var objectWithInfo =
                     button.GetComponent<InfoObject>(); // btn must have this component
-                objectWithInfo.text = spell.Description;
-                objectWithInfo.actAfterTime = true;
-                button.InitButton(() => StartCoroutine(spell.Cast()),
+                if (objectWithInfo != null)
+                {
+                    objectWithInfo.text = spell.Description;
+                    objectWithInfo.actAfterTime = true;
+                }
+
+                button.InitButton(spell.PlayerCast,
                     spell.Title + " " + spell.useCost);
             }
         }

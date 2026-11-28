@@ -26,6 +26,7 @@ namespace Other
 
         public IEnumerator MoveBy(Vector3 delta)
         {
+            endPos = transform.position + delta;
             SetSpeedAndAcceleration(delta);
 
             yield return StartCoroutine(Move());
@@ -36,10 +37,11 @@ namespace Other
             var startTime = Time.time;
 
             while ((transform.position - endPos).magnitude >
-                   (_speed * Time.deltaTime).magnitude && startTime + time > Time.time)
+                   (_speed * Time.fixedDeltaTime).magnitude &&
+                   startTime + time > Time.time)
             {
-                transform.position += _speed * Time.deltaTime;
-                _speed += _acceleration * Time.deltaTime;
+                transform.position += _speed * Time.fixedDeltaTime;
+                _speed += _acceleration * Time.fixedDeltaTime;
 
                 yield return new WaitForFixedUpdate();
             }

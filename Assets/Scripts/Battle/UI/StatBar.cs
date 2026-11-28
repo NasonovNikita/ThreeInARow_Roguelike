@@ -16,7 +16,12 @@ namespace Battle.UI
 
         private void Start()
         {
-            if (Stat.BorderUp == 0) OnEmptyStat();
+            if (Stat.BorderUp == 0)
+            {
+                OnEmptyStat();
+                return;
+            }
+
             SetUp();
 
             UpdateValue();
@@ -25,7 +30,14 @@ namespace Battle.UI
         private void SetUp()
         {
             slider.maxValue = Stat.BorderUp;
-            Stat.OnValueChanged += _ => UpdateValue();
+            Stat.OnValueChanged += OnStatChanged;
+        }
+
+        private void OnStatChanged(int _) => UpdateValue();
+
+        private void OnDestroy()
+        {
+            Stat.OnValueChanged -= OnStatChanged;
         }
 
         private void UpdateValue()

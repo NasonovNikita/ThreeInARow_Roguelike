@@ -10,11 +10,13 @@ namespace Audio
 
         public void Awake()
         {
-            if (Instance == null)
-                Instance = this;
-            else
+            if (Instance != null)
+            {
                 Destroy(gameObject);
+                return;
+            }
 
+            Instance = this;
             DontDestroyOnLoad(gameObject);
 
             _sounds = new Dictionary<AudioEnum, AudioPlayer>();
@@ -28,16 +30,12 @@ namespace Audio
         /// <param name="soundEnum">A sound's <b>key</b> (ID)</param>
         public void Play(AudioEnum soundEnum)
         {
-            var sound = GetAudio(soundEnum);
-
-            sound.Play();
+            GetAudio(soundEnum)?.Play();
         }
 
         public void Stop(AudioEnum soundEnum)
         {
-            var sound = GetAudio(soundEnum);
-
-            sound.Stop();
+            GetAudio(soundEnum)?.Stop();
         }
 
         public void StopAll()
@@ -45,6 +43,7 @@ namespace Audio
             foreach (var sound in _sounds.Values) sound.Stop();
         }
 
-        private AudioPlayer GetAudio(AudioEnum soundEnum) => _sounds[soundEnum];
+        private AudioPlayer GetAudio(AudioEnum soundEnum) =>
+            _sounds.TryGetValue(soundEnum, out var sound) ? sound : null;
     }
 }

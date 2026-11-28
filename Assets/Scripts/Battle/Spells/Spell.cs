@@ -32,8 +32,11 @@ namespace Battle.Spells
         /// <summary>   The same as <see cref="Cast"/> but also checks if it's Player's turn.   </summary>
         public void PlayerCast()
         {
-            if (BattleFlowManager.Instance.AllowedToUseSpells)
-                UnitBelong.StartCoroutine(Cast());
+            if (!BattleFlowManager.Instance.AllowedToUseSpells) return;
+            if (CantCast) return;
+
+            BattleFlowManager.Instance.AddProcess(
+                new SmartCoroutine(UnitBelong, Cast).Start());
         }
 
         /// <summary>

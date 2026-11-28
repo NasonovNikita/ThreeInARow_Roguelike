@@ -10,13 +10,22 @@ namespace Core.Saves
     public class SettingsSave : SaveObject
     {
         private const string Path = "/Settings.dat";
-        [SerializeField] private float volume = Globals.Instance.volume;
-        [SerializeField] private float difficulty = Globals.Instance.difficulty;
-        [SerializeField] private bool altBattleUI = Globals.Instance.altBattleUI;
+        [SerializeField] private float volume;
+        [SerializeField] private float difficulty;
+        [SerializeField] private bool altBattleUI;
 
         public static void Save()
         {
-            SavesManager.Save(new SettingsSave(), Path);
+            var settings = new SettingsSave();
+
+            if (Globals.Instance != null)
+            {
+                settings.volume = Globals.Instance.volume;
+                settings.difficulty = Globals.Instance.difficulty;
+                settings.altBattleUI = Globals.Instance.altBattleUI;
+            }
+
+            SavesManager.Save(settings, Path);
         }
 
         /// <summary>
@@ -27,6 +36,8 @@ namespace Core.Saves
 
         public override void Apply()
         {
+            if (Globals.Instance == null) return;
+
             Globals.Instance.volume = volume;
             Globals.Instance.difficulty = difficulty;
             Globals.Instance.altBattleUI = altBattleUI;

@@ -36,7 +36,12 @@ namespace Map
 
         public void OnDisable()
         {
-            NodeController.Instance.OnSceneLeave();
+            if (NodeController.Instance != null)
+            {
+                NodeController.Instance.OnCameOutFromFinalNode -= Win;
+                NodeController.Instance.OnSceneLeave();
+            }
+
             OnSceneLeave?.Invoke();
         }
 

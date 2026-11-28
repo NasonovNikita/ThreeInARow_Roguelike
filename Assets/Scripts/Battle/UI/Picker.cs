@@ -13,7 +13,9 @@ namespace Battle.UI
         public void Awake()
         {
             _pickerManager = FindAnyObjectByType<PickerManager>();
-            enemy.OnDied += () => _pickerManager.OnPickerDestroyed(this);
+
+            if (enemy != null && _pickerManager != null)
+                enemy.OnDied += () => _pickerManager.OnPickerDestroyed(this);
         }
 
         public void OnPointerClick(PointerEventData eventData)

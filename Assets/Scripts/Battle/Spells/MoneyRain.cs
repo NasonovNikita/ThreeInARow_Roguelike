@@ -22,13 +22,15 @@ namespace Battle.Spells
 
         protected override void Action()
         {
+            var enemies = UnitBelong.Enemies;
+            if (enemies.Count == 0) return;
+
             for (var i = 0; i < useCost; i++)
             {
-                var index = Random.Range(0, UnitBelong.Enemies.Count);
-                while (UnitBelong.Enemies[index] == null)
-                    index = Random.Range(0, UnitBelong.Enemies.Count);
-                UnitBelong.Enemies[index]
-                    .TakeDamage(UnitBelong.damage.ApplyDamage(damage));
+                var enemy = enemies[Random.Range(0, enemies.Count)];
+                if (enemy == null) continue;
+
+                enemy.TakeDamage(UnitBelong.damage.ApplyDamage(damage));
             }
         }
     }

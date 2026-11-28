@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Battle.Units.Stats;
 using UnityEngine;
@@ -15,20 +16,26 @@ namespace Battle.UI.HUD
         private readonly Dictionary<Stat, float> _lastChangeTime = new();
         private readonly Dictionary<Stat, int> _statValueChangeBuffer = new();
 
+        private readonly List<(Stat stat, Action<int> handler)> _statHandlers = new();
+        private readonly List<Stat> _statsToDeleteBuffer = new();
+
         public void Start()
         {
             foreach (var (stat, statHUDData) in statHUDDataContainer
                          .StatHUDDataList)
             {
                 _hudDataByStat.Add(stat, statHUDData);
-                stat.OnValueChanged +=
-                    value => CollectStatChangeData(stat, value);
+
+                void Handler(int value) => CollectStatChangeData(stat, value);
+
+                _statHandlers.Add((stat, Handler));
+                stat.OnValueChanged += Handler;
             }
         }
 
         public void Update()
         {
-            var statsToDeleteDataAbout = new List<Stat>();
+            _statsToDeleteBuffer.Clear();
 
             foreach (var (stat, time) in _lastChangeTime)
             {
@@ -36,11 +43,20 @@ namespace Battle.UI.HUD
 
                 SpawnStatHUD(_statValueChangeBuffer[stat],
                     _hudDataByStat[stat]);
-                statsToDeleteDataAbout.Add(stat);
+                _statsToDeleteBuffer.Add(stat);
             }
 
-            foreach (var stat in statsToDeleteDataAbout)
+            foreach (var stat in _statsToDeleteBuffer)
                 DeleteStatBufferData(stat);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var (stat, handler) in _statHandlers)
+                if (stat is not null)
+                    stat.OnValueChanged -= handler;
+
+            _statHandlers.Clear();
         }
 
         private void DeleteStatBufferData(Stat stat)

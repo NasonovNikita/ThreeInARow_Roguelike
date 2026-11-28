@@ -19,15 +19,14 @@ namespace UI.MessageWindows
 
         public void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else
+            if (Instance != null)
             {
                 Destroy(gameObject);
+                return;
             }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
 
         public void Close()
@@ -47,6 +46,13 @@ namespace UI.MessageWindows
             fitter.SetLayoutVertical();
         }
 
+        private CanvasScaler _canvasScaler;
+
+        private CanvasScaler CachedCanvasScaler =>
+            _canvasScaler != null
+                ? _canvasScaler
+                : _canvasScaler = FindAnyObjectByType<CanvasScaler>();
+
         /// <summary>
         ///     Moves the object to a certain position.
         /// </summary>
@@ -57,6 +63,9 @@ namespace UI.MessageWindows
         public void MoveTo(Vector3 position, Vector3 localShift = new())
         {
             if (_window == null) return;
+
+            var scaler = CachedCanvasScaler;
+            if (scaler == null) return;
 
             var windowsTransform = _window.transform;
 
@@ -71,10 +80,8 @@ namespace UI.MessageWindows
             var x = localPosition.x * localScale.x;
             var height = WindowSize.y;
             var width = WindowSize.x;
-            var screenHeight =
-                FindAnyObjectByType<CanvasScaler>().referenceResolution.y;
-            var screenWidth =
-                FindAnyObjectByType<CanvasScaler>().referenceResolution.x;
+            var screenHeight = scaler.referenceResolution.y;
+            var screenWidth = scaler.referenceResolution.x;
 
             // Choose side (left/right) near pointer in Y axis
             if (y - height / 2 <= -screenHeight / 2 ||

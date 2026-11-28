@@ -124,6 +124,13 @@ namespace Other
                     do
                     {
                         i++;
+                        if (i >= original.Length)
+                        {
+                            Debug.LogWarning(
+                                $"Unclosed '{{' in formatted string: {original}");
+                            return original;
+                        }
+
                         replaceMark += original[i];
                     } while (original[i] != '}');
 

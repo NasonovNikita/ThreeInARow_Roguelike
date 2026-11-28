@@ -1,7 +1,10 @@
+using System;
 using Audio;
 using Battle.Units;
 using Core.Saves;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace Core
@@ -16,13 +19,20 @@ namespace Core
         public void Awake()
         {
             if (Instance == null)
+            {
                 Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
             else
+            {
                 Destroy(gameObject);
+                return;
+            }
 
-            DontDestroyOnLoad(gameObject);
-
-            Player.Data = ScriptableObject.CreateInstance<PlayerData>();
+            var preset = Resources.Load<PlayerData>("NewGamePreset");
+            Player.Data = preset != null
+                ? Instantiate(preset)
+                : ScriptableObject.CreateInstance<PlayerData>();
         }
 
         public void Start()
@@ -48,7 +58,22 @@ namespace Core
 
         public void ContinueGameRun()
         {
-            GameSave.Load().Apply();
+            var save = GameSave.Load();
+
+            if (save == null)
+            {
+                Debug.LogWarning("No compatible save was found.");
+                return;
+            }
+
+            try
+            {
+                save.Apply();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"Could not apply the save: {exception}");
+            }
         }
 
         public void GoToSettings()

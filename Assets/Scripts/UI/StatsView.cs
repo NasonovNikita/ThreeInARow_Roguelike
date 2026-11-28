@@ -18,11 +18,29 @@ namespace UI
             _text = GetComponent<Text>();
         }
 
+        private int _lastHp = int.MinValue;
+        private int _lastMana = int.MinValue;
+        private int _lastCash = int.MinValue;
+
         public void Update()
         {
+            if (Player.Data == null) return;
+
+            var hpValue = Player.Data.hp.Value;
+            var manaValue = Player.Data.mana.Value;
+            var cashValue = Player.Data.money;
+
+            if (hpValue == _lastHp && manaValue == _lastMana &&
+                cashValue == _lastCash)
+                return;
+
+            _lastHp = hpValue;
+            _lastMana = manaValue;
+            _lastCash = cashValue;
+
             _text.text =
-                $"{hp.Value}/{mana.Value}: {Player.Data.hp.Value}/{Player.Data.mana.Value}\n" +
-                $"{cash.Value}: {Player.Data.money}\n";
+                $"{hp.Value}/{mana.Value}: {hpValue}/{manaValue}\n" +
+                $"{cash.Value}: {cashValue}\n";
         }
     }
 }

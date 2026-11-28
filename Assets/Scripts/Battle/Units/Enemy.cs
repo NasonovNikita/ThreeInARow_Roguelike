@@ -31,7 +31,8 @@ namespace Battle.Units
         /// </summary>
         public IEnumerator Turn()
         {
-            if (!Statuses.List.Exists(mod => mod is Stun { ToDelete: false }))
+            if (!Statuses.List.Exists(mod => mod is Stun { ToDelete: false }) &&
+                ai != null)
                 yield return StartCoroutine(ai.Act());
         }
     }

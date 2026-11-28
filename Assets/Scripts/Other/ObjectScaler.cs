@@ -45,9 +45,10 @@ namespace Other
             var startTime = Time.time;
 
             while ((transform.localScale - _targetScale).magnitude >
-                   (_speed * Time.deltaTime).magnitude && startTime + time > Time.time)
+                   (_speed * Time.fixedDeltaTime).magnitude &&
+                   startTime + time > Time.time)
             {
-                transform.localScale += _speed * Time.deltaTime;
+                transform.localScale += _speed * Time.fixedDeltaTime;
 
                 yield return new WaitForFixedUpdate();
             }

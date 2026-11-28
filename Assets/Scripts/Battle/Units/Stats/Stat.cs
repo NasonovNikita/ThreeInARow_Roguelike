@@ -85,7 +85,7 @@ namespace Battle.Units.Stats
 
         public static bool operator ==(Stat stat, int n) => stat?.value == n;
 
-        public static bool operator !=(Stat stat, int n) => stat?.value == n;
+        public static bool operator !=(Stat stat, int n) => stat?.value != n;
 
         public static bool operator >=(Stat stat, int n) => stat.value >= n;
 

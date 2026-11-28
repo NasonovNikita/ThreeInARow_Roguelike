@@ -51,11 +51,14 @@ namespace Map.Nodes.Managers
         public void Awake()
         {
             if (Instance == null)
+            {
                 Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
             else
+            {
                 Destroy(gameObject);
-
-            DontDestroyOnLoad(gameObject);
+            }
         }
 
         /// <summary>
@@ -102,7 +105,7 @@ namespace Map.Nodes.Managers
             List<List<Node>> layers = new() { new List<Node> { GenBattle(0) } };
 
             for (var i = 1; i < depth - 1; i++)
-                layers.Add((i + 1) % treasureFrequency == 0
+                layers.Add(treasureFrequency > 0 && (i + 1) % treasureFrequency == 0
                     ? new List<Node>(GenTreasureLayer(i))
                     : GenLayer(i));
 
@@ -258,6 +261,10 @@ namespace Map.Nodes.Managers
         public EnemyGroup ChooseBattleEnemyGroup(int layer)
         {
             var allowedGroups = _enemyGroups.Where(v => !v.isBoss).ToList();
+            if (allowedGroups.Count == 0)
+                throw new InvalidOperationException(
+                    "No non-boss enemy groups found in Resources/EnemyGroups");
+
             var battleDifficulty =
                 Difficulty + layer * Difficulty / 3 + Random.Range(-5, 6);
             var chosenDifficulty = allowedGroups.Select(v => v.Difficulty).Aggregate(
@@ -286,6 +293,10 @@ namespace Map.Nodes.Managers
 
         private EnemyGroup ChooseGroup(IReadOnlyCollection<EnemyGroup> groups, int layer)
         {
+            if (groups.Count == 0)
+                throw new InvalidOperationException(
+                    "No boss enemy groups found in Resources/EnemyGroups");
+
             var battleDifficulty =
                 Difficulty + layer * Difficulty / 3 + Random.Range(-5, 6);
             var chosenDifficulty = groups.Select(v => v.Difficulty).Aggregate(
@@ -312,12 +323,16 @@ namespace Map.Nodes.Managers
                 goodsCountInShop)
                 return _allGoods.Where(good => !PlayerHasLootItem(good.target)).ToList();
 
-            while (new HashSet<Good>(currentGoods).Count < goodsCountInShop)
+            var attempts = 0;
+            while (new HashSet<Good>(currentGoods).Count < goodsCountInShop &&
+                   attempts++ < goodsCountInShop * 20)
             {
                 currentGoods = new List<Good>();
                 for (var i = 0; i < goodsCountInShop; i++)
                     currentGoods.Add(ChooseGood(layer));
             }
+
+            currentGoods.RemoveAll(good => good == null);
 
             return currentGoods;
         }
@@ -340,6 +355,8 @@ namespace Map.Nodes.Managers
                 .Select(good => (tr: good, LayerPow(good.target.Frequency,
                     layer)))
                 .ToList();
+
+            if (treasures.Count == 0) return null;
 
             return Tools.Random.RandomChooseWithChances(treasures).target;
         }

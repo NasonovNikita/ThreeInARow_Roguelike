@@ -39,6 +39,8 @@ namespace Battle
 
         private readonly List<SmartCoroutine> _processes = new();
 
+        private bool _battleEnded;
+
 
         // Was used before. Will be kept to possibly use in some mechanics.
         // ReSharper disable once MemberCanBePrivate.Global
@@ -86,10 +88,18 @@ namespace Battle
         public void AddProcess(SmartCoroutine coroutine)
         {
             if (coroutine is null) return;  // In case when coroutine is launched through TryRestart (may not restart with null)
-            _states.Push(BattleState.Processing);
             if (_processes.Contains(coroutine)) return;  // In case the same coroutine is being restarted
+            _states.Push(BattleState.Processing);
             _processes.Add(coroutine);
-            coroutine.Last.OnFinished += () => _states.Pop();
+            coroutine.Last.OnFinished += () =>
+            {
+                _processes.Remove(coroutine);
+
+                // Only drop the state this coroutine pushed. If the battle ended
+                // meanwhile, End is on top and must stay there.
+                if (_states.Count > 0 && _states.Peek() == BattleState.Processing)
+                    _states.Pop();
+            };
         }
 
         public void StopPlayerTurn()
@@ -158,6 +168,9 @@ namespace Battle
 
         private void BattleEnd()
         {
+            if (_battleEnded) return;
+
+            _battleEnded = true;
             _states.Push(BattleState.End);
             CurrentlyTurningUnit = NoTurningUnit;
             OnBattleEnd?.Invoke();

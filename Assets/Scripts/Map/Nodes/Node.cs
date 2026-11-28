@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Map.Nodes.Managers;
 using Other;
 using UnityEngine;
@@ -42,13 +43,10 @@ namespace Map.Nodes
 
         public void OnDisable()
         {
-            for (var i = 0; i < _edges.Count; i++)
-            {
-                var edge = _edges[i];
-                if (edge == null) return;
-                _edges.Remove(edge);
+            foreach (var edge in _edges.Where(edge => edge != null))
                 Destroy(edge.gameObject);
-            }
+
+            _edges.Clear();
         }
 
         public void OnPointerClick(PointerEventData eventData)

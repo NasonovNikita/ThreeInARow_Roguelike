@@ -19,6 +19,12 @@ namespace Treasure
 
         public void Start()
         {
+            if (treasure == null)
+            {
+                button.gameObject.SetActive(false);
+                return;
+            }
+
             button.InitButton(TryGet, treasure.Title);
             button.GetComponent<InfoObject>().text = treasure.Description;
         }

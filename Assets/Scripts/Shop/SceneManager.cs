@@ -1,6 +1,8 @@
-using System;
 using System.Collections.Generic;
+using System.Linq;
 using Audio;
+using Battle.Items;
+using Battle.Units;
 using Core.Saves;
 using Other;
 using UnityEngine;
@@ -19,14 +21,29 @@ namespace Shop
 
             GameSave.Save();
 
-            var goodBoxes = FindObjectsByType<GoodBox>();
-            for (var i = 0; i < Goods.Count && i < 4; i++) goodBoxes[i].good = Goods[i];
-            Tools.InstantiateAll(Goods);
             if (Goods.Count == 0)
-                throw new Exception("No goods found. Are they loaded correctly?");
-            if (Entered) Goods[0].price = (int)(Goods[0].price * SalePrice);
+            {
+                Debug.LogError("No goods found. Are they loaded correctly?");
+                AudioManager.Instance.Play(AudioEnum.Shop);
+                return;
+            }
+
+            Tools.InstantiateAll(Goods);
+
+            var goodBoxes = FindObjectsByType<GoodBox>();
+            for (var i = 0; i < Goods.Count && i < goodBoxes.Length; i++)
+                goodBoxes[i].good = Goods[i];
+
+            if (PlayerHasDiscountCoupon())
+                Goods[0].price = (int)(Goods[0].price * SalePrice);
+
             Entered = false;
+
             AudioManager.Instance.Play(AudioEnum.Shop);
         }
+
+        private static bool PlayerHasDiscountCoupon() =>
+            Player.Data.items is not null &&
+            Player.Data.items.Any(item => item is DiscountCoupon);
     }
 }

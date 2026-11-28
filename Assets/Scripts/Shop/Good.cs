@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Battle.Spells;
 using Battle.Units;
 using Other;
@@ -20,6 +21,9 @@ namespace Shop
         public void TryBuy(Action onBuy)
         {
             if (Player.Data.money < price) return;
+
+            if (IsOwned(target)) return;
+
             if (target is Spell spell)
                 switch (Player.Data.spells.Count)
                 {
@@ -29,6 +33,8 @@ namespace Shop
                     case 4:
                         SpellGettingWarningWindow.Create(spell, () =>
                         {
+                            if (Player.Data.money < price) return;
+
                             Player.Data.money -= price;
                             onBuy?.Invoke();
                         });
@@ -38,6 +44,10 @@ namespace Shop
             Buy();
             onBuy?.Invoke();
         }
+
+        private static bool IsOwned(LootItem item) =>
+            (Player.Data.items?.Any(owned => owned == item) ?? false) ||
+            (Player.Data.spells?.Any(owned => owned == item) ?? false);
 
         private void Buy()
         {

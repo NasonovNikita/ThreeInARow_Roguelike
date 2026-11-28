@@ -70,27 +70,28 @@ namespace Battle.UI
             _previousAim = Instantiate(aimPrefab, picker.transform);
         }
 
-        private bool PossibleToPick(Picker picker)
+        private static bool PossibleToPick(Picker picker)
         {
             var index = BattleFlowManager.Instance.EnemiesWithNulls.IndexOf(picker.enemy);
 
             return PossibleToPick(index);
         }
 
-        private bool PossibleToPick(int index)
+        private static bool PossibleToPick(int index)
         {
+            var enemies = BattleFlowManager.Instance.EnemiesWithNulls;
+
+            if (index < 0 || index >= enemies.Count ||
+                index >= _allowedToPick.Length)
+                return false;
+
             var noOtherOptions = true;
-            for (var i = 0;
-                 i < _allowedToPick.Length &&
-                 i < BattleFlowManager.Instance.EnemiesWithNulls.Count;
-                 i++)
-                if (_allowedToPick[i] &&
-                    BattleFlowManager.Instance.EnemiesWithNulls[i] != null &&
-                    !BattleFlowManager.Instance.EnemiesWithNulls[i].Dead)
+            for (var i = 0; i < _allowedToPick.Length && i < enemies.Count; i++)
+                if (_allowedToPick[i] && enemies[i] != null && !enemies[i].Dead)
                     noOtherOptions = false;
 
-            return BattleFlowManager.Instance.EnemiesWithNulls[index] != null &&
-                   !BattleFlowManager.Instance.EnemiesWithNulls[index].Dead &&
+            return enemies[index] != null &&
+                   !enemies[index].Dead &&
                    (_allowedToPick[index] || noOtherOptions);
         }
     }
