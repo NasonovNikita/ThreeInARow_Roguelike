@@ -15,11 +15,25 @@ namespace Battle.Units.StatModifiers
         protected override void HiddenConcat(Modifier other) =>
             Counter.ConcatWith(((Reflection)other).Counter);
 
+        // Reflected damage must not bounce between two units forever, so only the
+        // outermost reflection applies. Reflection is single-threaded game logic.
+        private static bool _isReflecting;
+
         int IIntModifier.Modify(int val)
         {
             var unreflected = Counter.Decrease(val);
-            
-            BelongingUnit.target.TakeDamage(val - unreflected);
+
+            if (_isReflecting) return unreflected;
+
+            _isReflecting = true;
+            try
+            {
+                BelongingUnit.target.TakeDamage(val - unreflected);
+            }
+            finally
+            {
+                _isReflecting = false;
+            }
 
             return unreflected;
         }
