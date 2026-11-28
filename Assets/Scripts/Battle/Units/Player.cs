@@ -21,6 +21,12 @@ namespace Battle.Units
         [SerializeField] private int maxMoves;
         public int CurrentMovesCount { get; private set; }
 
+        /// <summary>
+        ///     How many spells the player can own. Getting another one requires
+        ///     replacing an existing spell.
+        /// </summary>
+        public const int MaxSpells = 4;
+
         public static Player Instance { get; private set; }
 
         public override List<Unit> Enemies =>
@@ -28,7 +34,7 @@ namespace Battle.Units
 
         public override void Awake()
         {
-            Instance = this;
+            if (Instance == null) Instance = this;
 
             RefillMoves();
             Load();
@@ -41,6 +47,8 @@ namespace Battle.Units
         public void OnDestroy()
         {
             Save();
+
+            if (Instance == this) Instance = null;
         }
 
         public event Action OnMovesCountChanged;
@@ -55,11 +63,6 @@ namespace Battle.Units
         {
             CurrentMovesCount = 0;
             OnMovesCountChanged?.Invoke();
-        }
-
-        public void AddMove()
-        {
-            CurrentMovesCount++;
         }
 
         public void AddMoves(int count)
